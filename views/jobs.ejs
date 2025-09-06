@@ -180,7 +180,7 @@
                         <p><strong>Job Type:</strong> <%= job.jobType %></p>
                         <p><strong>Deadline:</strong> <%= job.deadline %></p>
                         <p><strong>Status:</strong> <%= job.status %></p>
-                        <button class="apply-btn" onclick="openApplicationForm('<%= job.id %>')">Apply Now</button>
+                        <button class="apply-btn" onclick="openApplicationForm('<%= job.id %>', event)">Apply Now</button>
                     </div>
                 <% }); %>
             </div>
@@ -207,15 +207,14 @@
 
     <script>
         // Function to open the job application form
-        function openApplicationForm(jobId) {
-            document.getElementById('jobId').value = jobId; // Set job ID in hidden input
-            let form = document.getElementById('applicationForm');
-            form.style.display = 'block';
+        function openApplicationForm(jobId, event) {
+        document.getElementById('jobId').value = jobId;
+        let form = document.getElementById('applicationForm');
+        form.style.display = 'block';
 
-            // Move form below the clicked job
-            let jobCard = event.target.closest('.job-card');
-            jobCard.insertAdjacentElement('afterend', form);
-        }
+        let jobCard = event.target.closest('.job-card');
+        jobCard.insertAdjacentElement('afterend', form);
+    }
 
         // Function to close the job application form
         function closeApplicationForm() {

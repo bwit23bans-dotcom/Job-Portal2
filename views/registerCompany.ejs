@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Company | Elevate Workforce Solutions</title>
+    <style>
+        /* General Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        /* Body Styling */
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: white;
+            color: #555;
+            padding: 20px;
+        }
+
+        /* Form Container */
+        .form-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 450px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #6366f1; /* Blue color matching the image */
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid rgba(99, 102, 241, 0.2);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: #6366f1;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #6366f1, #a855f7); /* Blue to pink gradient like in image */
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #5b5ff5, #9c4df2);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .form-container {
+                padding: 30px 20px;
+                margin: 0 10px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        .loading button {
+            background: linear-gradient(135deg, #ccc, #999);
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>Register Your Company</h1>
+        <form id="companyRegisterForm">
+            <div class="form-group">
+                <label for="companyName">Company Name</label>
+                <input type="text" id="companyName" placeholder="Enter your company name" required>
+            </div>
+            <div class="form-group">
+                <label for="registrationNumber">Registration Number</label>
+                <input type="text" id="registrationNumber" placeholder="Enter your registration number" required>
+            </div>
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description" placeholder="Describe your company and what makes it unique" required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="website">Website URL</label>
+                <input type="url" id="website" placeholder="https://your-company.com" required>
+            </div>
+            <div class="form-group">
+                <label for="logoUrl">Logo URL</label>
+                <input type="url" id="logoUrl" placeholder="https://your-logo-url.com/logo.png" required>
+            </div>
+            <button type="submit">Register Company</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('companyRegisterForm').addEventListener('submit', async function (event) {
+            event.preventDefault();
+
+            // Add loading state
+            const form = event.target;
+            const button = form.querySelector('button');
+            const originalText = button.textContent;
+            
+            form.classList.add('loading');
+            button.textContent = 'Registering...';
+
+            const companyName = document.getElementById('companyName').value;
+            const registrationNumber = document.getElementById('registrationNumber').value;
+            const description = document.getElementById('description').value;
+            const website = document.getElementById('website').value;
+            const logoUrl = document.getElementById('logoUrl').value;
+
+            try {
+                const response = await fetch('/api/company/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        companyName: companyName,
+                        registrationNumber: registrationNumber,
+                        description: description,
+                        website: website,
+                        logoUrl: logoUrl,
+                    }),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to register company');
+                }
+
+                // Success feedback
+                button.textContent = 'Success! Redirecting...';
+                button.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+                
+                setTimeout(() => {
+                    alert('Company registered successfully! Redirecting to login...');
+                    window.location.href = '/login';
+                }, 1500);
+
+            } catch (error) {
+                console.error('Error registering company:', error);
+                
+                // Reset loading state
+                form.classList.remove('loading');
+                button.textContent = originalText;
+                
+                // Error feedback
+                button.textContent = 'Registration Failed';
+                button.style.background = 'linear-gradient(135deg, #ef4444, #dc2626)';
+                
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.style.background = '';
+                }, 3000);
+                
+                alert('Error registering company. Please try again.');
+            }
+        });
+    </script>
+</body>
+</html>

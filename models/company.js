@@ -45,6 +45,4 @@ const Company = sequelize.define('Companies', {
 },{
     timestamps: true,
 });
-
-
 module.exports = Company;

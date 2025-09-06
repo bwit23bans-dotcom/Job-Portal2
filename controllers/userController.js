@@ -97,7 +97,7 @@ const deleteUserById = async (req, res) => {
 		}
 	} catch (error) {
 		console.log(error);
-		res.status(500).json({ message: `An error has Occured ${error.message}`});
+		res.status(500).json({ message: ` error has Occured ${error.message}`});
 	}
 }
 

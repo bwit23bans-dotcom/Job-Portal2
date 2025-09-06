@@ -6,5 +6,6 @@ const jobApplicationController = require('../controllers/JobApplicationControlle
 const authMiddleware = require('../middleware/authMiddleware')
 
 router.post('/addjobApplication', authMiddleware, jobApplicationController.createJobApplication);
-router.get('/getjobapplication', authMiddleware, jobApplicationController.getAllJobApplication)
+router.get('/getjobapplication', jobApplicationController.getAllJobApplication)
+router.get('/getjobapplication', jobApplicationController.getAllJobApplication)
 module.exports = router;

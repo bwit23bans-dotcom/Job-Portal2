@@ -4,7 +4,7 @@ const Role = require('../models/role');
 
 const createJobApplication  = async(req, res) => {
     const data = req.body;
-    const jobId = req.query.id;
+    const jobId = data.jobId;
     console.log(jobId)
     try {
         const jobApplication  = await JobApplication.create({
@@ -35,45 +35,45 @@ const getJobApplicationById = async(req, res) => {
     }
 }
 
-// const getAllJobApplication = async(req, res) => {
-//     try {
-//         const jobApplication = await JobApplication.findAll();
-//         res.status(201).json(jobApplication);
-//     }
-//     catch (error) {
-//         res.status(404).json({ message: `An error has occured ${ error.message}`});
-//     }
-// }
-
-const getAllJobApplication = async (req, res) => {
-    const {id} = req.use.id;
+const getAllJobApplication = async(req, res) => {
     try {
-        const user = await User.findOne({
-            where: { id },
-            include: [{ model: Role, as: "Role", attributes: ["name"] }],
-        });
-
-        if (!user) {
-            res.status(404).json({ message: `User not found`});
-        }
-        const roleName = user.Role.name;
-        console.log(user.Role.name);
-        if (roleName === "admin") {
-            const jobApplication = await JobApplication.findAll();
-            return res.status(200).json(jobApplication);
-        }
-        else if (roleName === "jobseeker" || "company") {
-            const jobApplication = await JobApplication.findAll({ where: {userId: id}})
-            return res.status(200).json(jobApplication);
-        }
-        else {
-            return res.status(404).json({ message:`Unauthorized role !`});
-        }
-    } catch (error) {
-        console.log(error)
-        return res.status(500).json({ message:`An error occurred while processing the request`});
+        const jobApplication = await JobApplication.findAll();
+        res.status(201).json(jobApplication);
+    }
+    catch (error) {
+        res.status(404).json({ message: `An error has occured ${ error.message}`});
     }
 }
+
+// const getAllJobApplication = async (req, res) => {
+//     const {id} = req.use.id;
+//     try {
+//         const user = await User.findOne({
+//             where: { id },
+//             include: [{ model: Role, as: "Role", attributes: ["name"] }],
+//         });
+
+//         if (!user) {
+//             res.status(404).json({ message: `User not found`});
+//         }
+//         const roleName = user.Role.name;
+//         console.log(user.Role.name);
+//         if (roleName === "admin") {
+//             const jobApplication = await JobApplication.findAll();
+//             return res.status(200).json(jobApplication);
+//         }
+//         else if (roleName === "jobseeker" || "company") {
+//             const jobApplication = await JobApplication.findAll({ where: {userId: id}})
+//             return res.status(200).json(jobApplication);
+//         }
+//         else {
+//             return res.status(404).json({ message:`Unauthorized role !`});
+//         }
+//     } catch (error) {
+//         console.log(error)
+//         return res.status(500).json({ message:`An error occurred while processing the request`});
+//     }
+// }
 
 const updateJobApplicationById = async (req, res) => {
     const id = req.params.id;

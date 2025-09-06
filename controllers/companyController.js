@@ -3,7 +3,7 @@ const User = require('../models/user');
 
 const createCompany = async(req, res) => {
     const data = req.body;
-    console.log(req.body);
+    const Id = req.query.userId;
     try {      
         const company = await Company.create({
             companyName: data.companyName,
@@ -12,7 +12,7 @@ const createCompany = async(req, res) => {
             website: data.website,
             logoUrl: data.logoUrl,
             isVerified: data.isVerified,
-            userId: req.user.id
+            userId: Id
         });
         res.status(201).json(company);
     } catch (error) {
@@ -58,8 +58,11 @@ const updateCompany = async (req, res) => {
                 website: data.website,
                 logoUrl: data.logoUrl,
                 userId: req.user.id
+            }, {
+                where: { id: id }
             });
-            res.status(201).json(updateCompany);
+            const updatedCompany = await Company.findByPk(id);
+            res.status(200).json(updatedCompany);
         } else {
             res.status(404).json({ message: `The updatation of ${id} id of Company is not completed`})
         }

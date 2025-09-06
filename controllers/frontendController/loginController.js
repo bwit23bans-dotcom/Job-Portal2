@@ -2,7 +2,8 @@ const Role = require('../../models/role');
 const User = require('../../models/user');
 const Job = require('../../models/jobs');
 const jobApplication = require('../../models/job_application')
-const Company = require('../../models/company')
+const Company = require('../../models/company');
+const { render } = require('ejs');
 const renderLoginPage = (req, res) => {
     res.render('Login');
 };
@@ -64,68 +65,13 @@ const userLoginPage = async (req, res) => {
         return res.render("login", { user: null, jobs: [], users: [] });
     }
 };
-    // const user = req.user;
-    // console.log(req.user);
-    // try {
-    //     // Ensure the user is logged in and email is available
-    //     if (!req.user) {
-    //         return res.redirect('/login'); // Redirect if not logged in
-    //     }
-
-    //     // Fetch user details using Sequelize
-    //     const user = await User.findOne({
-    //         where: { email: req.user.email } // Fetch user by email
-    //     });
-
-    //     if (!user) {
-    //         return res.redirect('/login'); // Redirect if user not found
-    //     }
-
-    //     // Render EJS page with user data
-    //     res.render('user', { user });
-    // } catch (error) {
-    //     console.error("Error fetching user:", error);
-    //     res.status(500).send("Internal Server Error");
-    // }
-
-
-
-const renderDashbord = async (req, res) => {
-    // console.log(req.user);
-    // try {
-    //     const name = await Role.findByPk({
-    //         where: { id:id}, attributes: ["name"]
-    //     });
-    //     if (name = admin) {
-    //         res.render('adminpage');
-    //     }
-    //     else {
-    //         res.render('userPage');
-    //     }
-    // } catch (error) {
-    //     res.status(500).json({ message: `Todos are not found ${error.message}`});
-    // }
-    // try {
-    //     // Get all To-Dos belonging to the logged-in user
-    //     const todos = await Todo.findAll({
-    //         where: { userId: req.user.id }
-    //     });
-
-    //     // Pass the todos array to the EJS template
-    //     res.render('dashbord', {todos});
-
-    // } catch (err) {
-    //     console.error("Database Error: ", err);
-    //     res.status(500).send("Internal Server Error");
-    // }
-};
-
-const renderCreateTodoPage = (req, res) => {
-    res.render('jobappp');
-}
 
 const renderRegisterPage = async (req, res) => {
     res.render('regrestration');
+}
+
+const renderCompanyRegisterPage = async (req, res) => {
+    res.render('registerCompany');
 }
 
 const renderjobapplicationPage = async (req, res) => {
@@ -147,16 +93,6 @@ const renderjobapplicationPage = async (req, res) => {
         res.status(500).send('Internal Server Error');
     }
 }
-
-// const renderjobapplicationPage = async (req, res) => {
-//     try {
-//         const jobapplications = await jobApplication.findAll(); // Fetch all job applications
-//         res.render('jobapplication', { jobapplications }); // Render the view with data
-//     } catch (error) {
-//         console.error('Error fetching job applications:', error);
-//         res.status(500).send('Internal Server Error');
-//     }
-// }
 
 
 const renderCompaniesPage = async (req, res) => {
@@ -329,9 +265,8 @@ const renderAdminDashboard = async (req, res) => {
 
 module.exports = {
     renderLoginPage,
-    renderDashbord,
     renderRegisterPage,
-    renderCreateTodoPage,
+    renderCompanyRegisterPage,
     userLoginPage,
     renderjobapplicationPage,
     renderCompaniesPage,

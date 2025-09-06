@@ -291,44 +291,45 @@
         }
 
         async function createJob() {
-            const title = document.getElementById('jobTitle').value;
-            const description = document.getElementById('jobDescription').value;
-            const requirements = document.getElementById('jobRequirements').value;
-            const location = document.getElementById('jobLocation').value;
-            const salaryRange = document.getElementById('salaryRange').value;
-            const jobType = document.getElementById('jobType').value;
-            const deadline = document.getElementById('jobDeadline').value;
-            const status = document.getElementById('jobStatus').value;
+    const title = document.getElementById('jobTitle').value;
+    const description = document.getElementById('jobDescription').value;
+    const requirements = document.getElementById('jobRequirements').value;
+    const location = document.getElementById('jobLocation').value;
+    const salaryRange = document.getElementById('salaryRange').value;
+    const jobType = document.getElementById('jobType').value;
+    const deadline = document.getElementById('jobDeadline').value;
+    const status = document.getElementById('jobStatus').value;
 
-            try {
-                const response = await fetch('/api/job/createJob', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify({
-                        title,
-                        description,
-                        requirements,
-                        location,
-                        salaryRange,
-                        jobType,
-                        deadline,
-                        status,
-                        companyId: req.user.companyId // Use the company ID from the user token
-                    }),
-                });
+        try {
+            const token = localStorage.getItem("authToken"); // or from cookie
 
-                if (!response.ok) {
-                    throw new Error('Failed to create job');
-                }
+            const response = await fetch('/api/job/addjob', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}` // ✅ backend will decode and get companyId
+                },
+                body: JSON.stringify({
+                    title,
+                    description,
+                    requirements,
+                    location,
+                    salaryRange,
+                    jobType,
+                    deadline,
+                    status
+                }),
+            });
 
-                // Optionally, refresh the page or fetch the job data again
-                window.location.reload(); // Reload the page to show the new job data
-            } catch (error) {
-                console.error('Error creating job:', error);
+            if (!response.ok) {
+                throw new Error('Failed to create job');
             }
+
+            window.location.reload(); // ✅ reload to see new job
+        } catch (error) {
+            console.error('Error creating job:', error);
         }
+    }   
     </script>
 </body>
 </html>
