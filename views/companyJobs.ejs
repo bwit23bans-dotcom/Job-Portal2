@@ -1,213 +1,261 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Company Jobs | Elevate Workforce Solutions</title>
-    <style>
-        /* General Styles */
-        body {
-            font-family: 'Arial', sans-serif;
-            background: #f5f5f5;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            color: #555;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Company Jobs | Elevate Workforce Solutions</title>
 
-        /* Sidebar */
-        .sidebar {
-            width: 260px;
-            background: linear-gradient(135deg, #a8edea, #fed6e3);
-            padding: 20px;
-            box-shadow: 2px 0px 5px rgba(0, 0, 0, 0.1);
-            position: fixed;
-            left: 0;
-            top: 0;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
+  <!-- ✅ Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
 
-        .sidebar h2 {
-            font-size: 22px;
-            margin-bottom: 10px;
-        }
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f3f6fa;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      color: #333;
+    }
 
-        .sidebar ul {
-            list-style: none;
-            padding: 0;
-        }
+    /* Sidebar */
+    .sidebar {
+      width: 240px;
+      background: #2c3e50;
+      color: #ecf0f1;
+      padding: 20px;
+      position: fixed;
+      left: 0;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 2px 0 6px rgba(0, 0, 0, 0.15);
+    }
 
-        .sidebar ul li {
-            padding: 15px;
-            cursor: pointer;
-            border-radius: 10px;
-            transition: background 0.3s;
-        }
+    .sidebar h2 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      text-align: center;
+    }
 
-        .sidebar ul li:hover, .sidebar ul li.active {
-            background: #e6e6e6;
-        }
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+    }
 
-        .sidebar ul li a {
-            text-decoration: none;
-            color: inherit; /* Inherit color from parent */
-        }
+    .sidebar ul li {
+      margin: 10px 0;
+    }
 
-        /* Main Content */
-        #content {
-            margin-left: 290px; /* Adjust for sidebar width */
-            padding: 40px;
-            flex-grow: 1;
-            width: calc(100% - 260px); /* Adjust for sidebar width */
-        }
+    .sidebar ul li a {
+      text-decoration: none;
+      color: #bdc3c7;
+      padding: 10px;
+      border-radius: 6px;
+      display: block;
+      transition: background 0.3s, color 0.3s;
+    }
 
-        .job-card {
-            background: #ffffff;
-            padding: 20px;
-            margin-bottom: 20px;
-            border-radius: 10px;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-        }
+    .sidebar ul li a:hover,
+    .sidebar ul li.active a {
+      background: #34495e;
+      color: #fff;
+    }
 
-        .job-status {
-            display: inline-block;
-            padding: 5px 10px;
-            border-radius: 5px;
-            color: white;
-        }
+    /* Main Content */
+    #content {
+      margin-left: 260px;
+      padding: 40px;
+      flex-grow: 1;
+      width: calc(100% - 260px);
+    }
 
-        .open {
-            background-color: green; /* Green for open */
-        }
+    #content h1 {
+      font-size: 26px;
+      margin-bottom: 25px;
+      font-weight: 600;
+      color: #2c3e50;
+    }
 
-        .closed {
-            background-color: red; /* Red for closed */
-        }
+    /* Job Card */
+    .job-card {
+      background: #fff;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s;
+    }
 
-        /* Responsive */
-        @media (max-width: 768px) {
-            .sidebar {
-                width: 100%;
-                height: auto;
-                position: relative;
-                text-align: center;
-            }
+    .job-card:hover {
+      transform: translateY(-3px);
+    }
 
-            #content {
-                margin-left: 0;
-                padding: 15px;
-            }
-        }
-    </style>
+    .job-card h3 {
+      margin-top: 0;
+      color: #3498db;
+    }
+
+    .job-card p {
+      margin: 8px 0;
+      font-size: 15px;
+    }
+
+    /* Status Badge */
+    .job-status {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .open {
+      background-color: #27ae60;
+    }
+
+    .closed {
+      background-color: #e74c3c;
+    }
+
+    /* Action Button */
+    .job-card button {
+      margin-top: 10px;
+      background-color: #3498db;
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background-color 0.3s;
+    }
+
+    .job-card button:hover {
+      background-color: #2980b9;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        text-align: center;
+      }
+      #content {
+        margin-left: 0;
+        padding: 20px;
+      }
+    }
+  </style>
 </head>
 <body>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2>Elevate Job Portal</h2>
     <nav>
-        <aside class="sidebar">
-            <h2>Elevate Workforce Solutions</h2>
-            <nav>
-                <ul>
-                    <li class="<%= (page === 'company') ? 'active' : '' %>">
-                        <a href="/company">Home</a>
-                    </li>
-                    <li class="<%= (page === 'job') ? 'active' : '' %>">
-                        <a href="/companyJobs">Job</a>
-                    </li>
-                    <li class="<%= (page === 'companyjobApplications') ? 'active' : '' %>">
-                        <a href="/jobapplicationCompany">Job Applications</a>
-                    </li>
-                    <li class="<%= (page === 'contact') ? 'active' : '' %>">
-                        <a href="/contactCompany">Contact</a>
-                    </li>
-                    <li class="<%= (page === 'terms') ? 'active' : '' %>">
-                        <a href="/termsCompany">Terms & Conditions</a>
-                    </li>
-                    <li class="<%= (page === 'aboutme') ? 'active' : '' %>">
-                        <a href="/mePage">Me</a>
-                    </li>
-                </ul>
-            </nav>
-        </aside>
+      <ul>
+        <li class="<%= (page === 'company') ? 'active' : '' %>"><a href="/company">Home</a></li>
+        <li class="<%= (page === 'job') ? 'active' : '' %>"><a href="/companyJobs">Job</a></li>
+        <li class="<%= (page === 'companyjobApplications') ? 'active' : '' %>"><a href="/jobapplicationCompany">Applications</a></li>
+        <li class="<%= (page === 'contact') ? 'active' : '' %>"><a href="/contactCompany">Contact</a></li>
+        <li class="<%= (page === 'terms') ? 'active' : '' %>"><a href="/termsCompany">Terms</a></li>
+        <li><a href="#" onclick="logout()">Logout</a></li>
+      </ul>
     </nav>
+  </aside>
 
-    <!-- Main Content -->
-    <div id="content">
-        <h1>Company Jobs</h1>
-        <div id="jobsList"></div>
-    </div>
+  <!-- Main Content -->
+  <div id="content">
+    <h1>Company Jobs</h1>
+    <div id="jobsList"></div>
+  </div>
 
-    <script>
-        // Function to fetch jobs for the company
-        async function fetchCompanyJobs() {
-            try {
-                const response = await fetch('/api/job/getAlljob'); // Adjust the endpoint as necessary
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-                const jobs = await response.json();
-                displayJobs(jobs);
-            } catch (error) {
-                console.error('Error fetching jobs:', error);
-                document.getElementById('jobsList').innerHTML = '<p>Error fetching jobs</p>';
-            }
-        }
-    
-        // Function to display jobs
-        function displayJobs(jobs) {
-            const jobsList = document.getElementById('jobsList');
-            jobsList.innerHTML = '';
-    
-            if (jobs.length === 0) {
-                jobsList.innerHTML = '<p>No jobs found.</p>';
-                return;
-            }
-    
-            jobs.forEach(job => {
-                const jobCard = document.createElement('div');
-                jobCard.className = 'job-card';
-                jobCard.innerHTML = `
-                    <h3>${job.title}</h3>
-                    <p><strong>Description:</strong> ${job.description || 'No description available.'}</p>
-                    <p><strong>Location:</strong> ${job.location}</p>
-                    <p><strong>Salary Range:</strong> ${job.salaryRange}</p>
-                    <p><strong>Status:</strong> 
-                        <span class="job-status ${job.status === 'Open' ? 'open' : 'closed'}">${job.status}</span>
-                    </p>
-                    <button onclick="updateJobStatus(${job.id}, '${job.status === 'Open' ? 'Closed' : 'Open'}')">
-                        Mark as ${job.status === 'Open' ? 'Closed' : 'Open'}
-                    </button>
-                `;
-                jobsList.appendChild(jobCard);
-            });
-        }
+  <script>
+    // Fetch jobs
+    async function fetchCompanyJobs() {
+      try {
+        const response = await fetch('/api/job/getAlljob');
+        if (!response.ok) throw new Error('Network response was not ok');
+        const jobs = await response.json();
+        displayJobs(jobs);
+      } catch (error) {
+        console.error('Error fetching jobs:', error);
+        document.getElementById('jobsList').innerHTML = '<p>Error fetching jobs</p>';
+      }
+    }
 
-        // Function to update job status
-        async function updateJobStatus(jobId, newStatus) {
-        console.log("Updating job:", jobId, "New Status:", newStatus); // Debugging log
+    // Display jobs
+    function displayJobs(jobs) {
+      const jobsList = document.getElementById('jobsList');
+      jobsList.innerHTML = '';
 
-    try {
+      if (jobs.length === 0) {
+        jobsList.innerHTML = '<p>No jobs found.</p>';
+        return;
+      }
+
+      jobs.forEach(job => {
+        const jobCard = document.createElement('div');
+        jobCard.className = 'job-card';
+        jobCard.innerHTML = `
+          <h3>${job.title}</h3>
+          <p><strong>Description:</strong> ${job.description || 'No description available.'}</p>
+          <p><strong>Location:</strong> ${job.location}</p>
+          <p><strong>Salary Range:</strong> ${job.salaryRange}</p>
+          <p><strong>Status:</strong> 
+            <span class="job-status ${job.status === 'Open' ? 'open' : 'closed'}">${job.status}</span>
+          </p>
+          <button onclick="updateJobStatus(${job.id}, '${job.status === 'Open' ? 'Closed' : 'Open'}')">
+            Mark as ${job.status === 'Open' ? 'Closed' : 'Open'}
+          </button>
+        `;
+        jobsList.appendChild(jobCard);
+      });
+    }
+
+    // Update job status
+    async function updateJobStatus(jobId, newStatus) {
+      try {
         const response = await fetch(`/api/job/updatejobStatus`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ jobId, status: newStatus }),  // Ensure "jobId" is sent
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ jobId, status: newStatus }),
         });
 
-        if (!response.ok) {
-            throw new Error('Failed to update job status');
-        }
-
-        console.log("Job status updated successfully");
-        fetchCompanyJobs(); // Refresh job list
-    } catch (error) {
+        if (!response.ok) throw new Error('Failed to update job status');
+        fetchCompanyJobs(); // Refresh list
+      } catch (error) {
         console.log('Error updating job status:', error);
+      }
     }
-}
-    
-        // Fetch jobs when the page loads
-        window.onload = fetchCompanyJobs;
-    </script>
+
+    async function logout() {
+    try {
+      const response = await fetch('/api/user/logout', {
+        method: 'POST',
+        credentials: 'include' // make sure session cookie is sent
+      });
+
+      if (response.ok) {
+        alert('Logged out successfully!');
+        window.location.href = '/login'; // redirect to login page
+      } else {
+        alert('Failed to logout. Please try again.');
+      }
+    } catch (err) {
+      console.error('Error during logout:', err);
+      alert('An error occurred. Please try again.');
+    }
+  }
+  
+    // Init
+    window.onload = fetchCompanyJobs;
+  </script>
 </body>
 </html>

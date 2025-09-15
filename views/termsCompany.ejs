@@ -18,7 +18,7 @@
         /* Sidebar */
         .sidebar {
             width: 260px;
-            background: linear-gradient(135deg, #a8edea, #fed6e3);
+            background: black;
             padding: 20px;
             box-shadow: 2px 0px 5px rgba(0, 0, 0, 0.1);
             position: fixed;
@@ -111,9 +111,7 @@
                     <li class="<%= (page === 'terms') ? 'active' : '' %>">
                         <a href="/termsCompany">Terms & Conditions</a>
                     </li>
-                    <li class="<%= (page === 'aboutme') ? 'active' : '' %>">
-                        <a href="/mePage">Me</a>
-                    </li>
+                    <li><a href="#" onclick="logout()">Logout</a></li>
                 </ul>
             </nav>
         </aside>
@@ -153,5 +151,26 @@
         <h2>8. Contact Information</h2>
         <p>If you have any questions about these terms and conditions, please contact us at <a id="link" href="mailto:Elevate_Workforce_Solutions.com">Elevate_Workforce_Solutions.com</a>.</p>
     </div>
+<script>
+  async function logout() {
+    try {
+      const response = await fetch('/api/user/logout', {
+        method: 'POST',
+        credentials: 'include' // make sure session cookie is sent
+      });
+
+      if (response.ok) {
+        alert('Logged out successfully!');
+        window.location.href = '/login'; // redirect to login page
+      } else {
+        alert('Failed to logout. Please try again.');
+      }
+    } catch (err) {
+      console.error('Error during logout:', err);
+      alert('An error occurred. Please try again.');
+    }
+  }
+</script>
 </body>
+
 </html>

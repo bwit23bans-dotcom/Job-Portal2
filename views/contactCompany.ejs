@@ -1,190 +1,233 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact Us</title>
-    <style>
-        /* General Styles */
-        body {
-            font-family: 'Arial', sans-serif;
-            background: #f5f5f5;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            color: #555;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Elevate Workforce Solutions</title>
 
-        /* Sidebar */
-        .sidebar {
-            width: 260px;
-            background: linear-gradient(135deg, #a8edea, #fed6e3);
-            padding: 20px;
-            box-shadow: 2px 0px 5px rgba(0, 0, 0, 0.1);
-            position: fixed;
-            left: 0;
-            top: 0;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
+  <!-- ✅ Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
 
-        .sidebar h2 {
-            font-size: 22px;
-            margin-bottom: 10px;
-        }
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f3f6fa;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      color: #333;
+    }
 
-        .sidebar ul {
-            list-style: none;
-            padding: 0;
-        }
+    /* Sidebar */
+    .sidebar {
+      width: 240px;
+      background: #2c3e50;
+      color: #ecf0f1;
+      padding: 20px;
+      position: fixed;
+      left: 0;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 2px 0 6px rgba(0, 0, 0, 0.15);
+    }
 
-        .sidebar ul li {
-            padding: 15px;
-            cursor: pointer;
-            border-radius: 10px;
-            transition: background 0.3s;
-        }
+    .sidebar h2 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      text-align: center;
+    }
 
-        .sidebar ul li:hover, .sidebar ul li.active {
-            background: #e6e6e6;
-        }
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+    }
 
-        .sidebar ul li a {
-            text-decoration: none;
-            color: inherit; /* Inherit color from parent */
-        }
+    .sidebar ul li {
+      margin: 10px 0;
+    }
 
-        /* Main Content */
-        #content {
-            margin-left: 290px; /* Adjust for sidebar width */
-            padding: 30px;
-            flex-grow: 1;
-            width: calc(100% - 260px); /* Adjust for sidebar width */
-        }
+    .sidebar ul li a {
+      text-decoration: none;
+      color: #bdc3c7;
+      padding: 10px;
+      border-radius: 6px;
+      display: block;
+      transition: background 0.3s, color 0.3s;
+    }
 
-        /* Form Styles */
-        form {
-            display: flex;
-            flex-direction: column;
-        }
+    .sidebar ul li a:hover,
+    .sidebar ul li.active a {
+      background: #34495e;
+      color: #fff;
+    }
 
-        input, textarea {
-            margin-bottom: 15px;
-            padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-        }
+    /* Main Content */
+    #content {
+      margin-left: 260px;
+      padding: 40px;
+      flex-grow: 1;
+      width: calc(100% - 260px);
+    }
 
-        button {
-            background-color: #4CAF50;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 16px;
-        }
+    #content h1 {
+      font-size: 26px;
+      margin-bottom: 25px;
+      font-weight: 600;
+      color: #2c3e50;
+    }
 
-        button:hover {
-            background-color: #45a049;
-        }
+    /* Contact Form Card */
+    .form-card {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      max-width: 600px;
+    }
 
-        /* Responsive */
-        @media (max-width: 768px) {
-            .sidebar {
-                width: 100%;
-                height: auto;
-                position: relative;
-                text-align: center;
-            }
+    form {
+      display: flex;
+      flex-direction: column;
+    }
 
-            #content {
-                margin-left: 0;
-                padding: 15px;
-            }
-        }
-    </style>
+    input, textarea {
+      margin-bottom: 15px;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 15px;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #3498db;
+      outline: none;
+      box-shadow: 0 0 6px rgba(52, 152, 219, 0.4);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    button {
+      background-color: #3498db;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 600;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #2980b9;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        text-align: center;
+      }
+      #content {
+        margin-left: 0;
+        padding: 20px;
+      }
+      .form-card {
+        width: 100%;
+      }
+    }
+  </style>
 </head>
 <body>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2>Elevate Job Portal</h2>
     <nav>
-        <aside class="sidebar">
-            <h2>Elevate Workforce Solutions</h2>
-            <nav>
-                <ul>
-                    <li class="<%= (page === 'company') ? 'active' : '' %>">
-                        <a href="/company">Home</a>
-                    </li>
-                    <li class="<%= (page === 'job') ? 'active' : '' %>">
-                        <a href="/companyJobs">Job</a>
-                    </li>
-                    <li class="<%= (page === 'companyjobApplications') ? 'active' : '' %>">
-                        <a href="/jobapplicationCompany">Job Applications</a>
-                    </li>
-                    <li class="<%= (page === 'contact') ? 'active' : '' %>">
-                        <a href="/contactCompany">Contact</a>
-                    </li>
-                    <li class="<%= (page === 'terms') ? 'active' : '' %>">
-                        <a href="/termsAndConditions">Terms & Conditions</a>
-                    </li>
-                    <li class="<%= (page === 'aboutme') ? 'active' : '' %>">
-                        <a href="/mePage">Me</a>
-                    </li>
-                </ul>
-            </nav>
-        </aside>
+      <ul>
+        <li class="<%= (page === 'company') ? 'active' : '' %>"><a href="/company">Home</a></li>
+        <li class="<%= (page === 'job') ? 'active' : '' %>"><a href="/companyJobs">Job</a></li>
+        <li class="<%= (page === 'companyjobApplications') ? 'active' : '' %>"><a href="/jobapplicationCompany">Applications</a></li>
+        <li class="<%= (page === 'contact') ? 'active' : '' %>"><a href="/contactCompany">Contact</a></li>
+        <li class="<%= (page === 'terms') ? 'active' : '' %>"><a href="/termsAndConditions">Terms</a></li>
+        <li><a href="#" onclick="logout()">Logout</a></li>
+      </ul>
     </nav>
+  </aside>
 
-    <!-- Main Content -->
-    <div id="content">
-        <h1>Contact Us</h1>
-        <form id="contactForm">
-            <input type="text" id="name" placeholder="Your Name" required>
-            <input type="email" id="email" placeholder="Your Email" required>
-            <input type="tel" id="phone" placeholder="Your Phone (optional)">
-            <textarea id="message" placeholder="Your Message" rows="5" required></textarea>
-            <button type="submit">Send Message</button>
-        </form>
+  <!-- Main Content -->
+  <div id="content">
+    <h1>Contact Us</h1>
+    <div class="form-card">
+      <form id="contactForm">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="email" id="email" placeholder="Your Email" required>
+        <input type="tel" id="phone" placeholder="Your Phone (optional)">
+        <textarea id="message" placeholder="Your Message" rows="5" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
     </div>
+  </div>
 
-    <script>
-        // Function to handle form submission
-        document.getElementById('contactForm').addEventListener('submit', async function(event) {
-            event.preventDefault(); // Prevent the default form submission
+  <!-- ✅ Logic intact -->
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', async function(event) {
+      event.preventDefault();
 
-            const name = document.getElementById('name').value;
-            const email = document.getElementById('email').value;
-            const phone = document.getElementById('phone').value;
-            const message = document.getElementById('message').value;
+      const data = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        phone: document.getElementById('phone').value,
+        message: document.getElementById('message').value
+      };
 
-            const data = {
-                name: name,
-                email: email,
-                phone: phone,
-                message: message
-            };
-
-            try {
-                const response = await fetch('/api/contact/createContact', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify(data),
-                    credentials: 'include' // Include cookies in the request
-                });
-
-                if (response.ok) {
-                    alert('Your message has been sent successfully!');
-                    document.getElementById('contactForm').reset(); // Reset the form
-                } else {
-                    alert('Failed to send your message. Please try again later.');
-                }
-            } catch (error) {
-                console.error('Error sending message:', error);
-                alert('An error occurred. Please try again later.');
-            }
+      try {
+        const response = await fetch('/api/contact/createContact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+          credentials: 'include'
         });
-    </script>
+
+        if (response.ok) {
+          alert('Your message has been sent successfully!');
+          document.getElementById('contactForm').reset();
+        } else {
+          alert('Failed to send your message. Please try again later.');
+        }
+      } catch (error) {
+        console.error('Error sending message:', error);
+        alert('An error occurred. Please try again later.');
+      }
+    });
+
+    async function logout() {
+    try {
+      const response = await fetch('/api/user/logout', {
+        method: 'POST',
+        credentials: 'include' // make sure session cookie is sent
+      });
+
+      if (response.ok) {
+        alert('Logged out successfully!');
+        window.location.href = '/login'; // redirect to login page
+      } else {
+        alert('Failed to logout. Please try again.');
+      }
+    } catch (err) {
+      console.error('Error during logout:', err);
+      alert('An error occurred. Please try again.');
+    }
+  }
+  
+  </script>
 </body>
 </html>

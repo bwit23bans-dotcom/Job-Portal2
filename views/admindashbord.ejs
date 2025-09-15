@@ -7,7 +7,7 @@
     <style>
         body {
             font-family: 'Arial', sans-serif;
-            background: linear-gradient(135deg, #a8edea, #fed6e3);
+            background: black;
             margin: 0;
             padding: 0;
             display: flex;
@@ -125,6 +125,9 @@
         </table>
     </div>
 
+    <div>
+    <li><a href="#" onclick="logout()">Logout</a></li>
+    </div>
     <script>
         async function fetchUsers() {
             try {
@@ -234,6 +237,27 @@
                 console.error('Error updating verification status:', error);
             }
         }
+
+
+        async function logout() {
+    try {
+      const response = await fetch('/api/user/logout', {
+        method: 'POST',
+        credentials: 'include' // make sure session cookie is sent
+      });
+
+      if (response.ok) {
+        alert('Logged out successfully!');
+        window.location.href = '/login'; // redirect to login page
+      } else {
+        alert('Failed to logout. Please try again.');
+      }
+    } catch (err) {
+      console.error('Error during logout:', err);
+      alert('An error occurred. Please try again.');
+    }
+  }
+
 
         function editUser (userId) {
             // Implement edit user functionality

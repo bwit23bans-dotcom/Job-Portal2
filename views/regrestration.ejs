@@ -1,269 +1,218 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register | MyApp</title>
-    <style>
-        /* General Styles */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register | Elevate Workforce Solutions</title>
+<style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Arial', sans-serif; }
 
-    /* Body Styling */
     body {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        height: 100vh;
-        background: #f8f9fa;
-    }
-
-    /* Login Container */
-    .login-container {
-        display: flex;
-        width: 60%;
-        max-width: 900px;
-        background: white;
-        border-radius: 12px;
-        box-shadow: 5px 10px 20px rgba(0, 0, 0, 0.1);
-        overflow: hidden;
-    }
-
-    /* Left Section (Company Name & Welcome) */
-    .login-left {
-        width: 50%;
-        background: linear-gradient(135deg, #a8edea, #fed6e3);
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        text-align: center;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        min-height:100vh;
+        background: linear-gradient(135deg, #e0f7fa, #fce4ec);
         padding: 20px;
-    }
-
-        /* Users Button Container */
-        .users {
-            display: flex;
-            gap: 10px;
-            margin-top: 15px;
-        }
-
-        .users .btn {
-            width: 180px;
-            padding: 10px 20px;
-            background: #578FCA;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            font-size: 12px;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        .users .btn:hover {
-            color: #578FCA;
-            background: #FFE2E2;
-        }
-    .login-left h1 {
-        font-size: 2rem;
         color: #333;
     }
 
-    .login-left p {
-        font-size: 1rem;
-        color: #555;
-        margin-top: 10px;
-    }
-
-    /* Right Section (Login Form) */
-    .login-right {
-        width: 50%;
-        padding: 25px;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-    }
-
-    .login-right h2 {
-        font-size: 1.8rem;
-        margin-bottom: 20px;
-        color: #333;
-    }
-
-    /* Form Styling */
-    .form-group {
+    .register-container {
         width: 100%;
-        margin-bottom: 15px;
+        max-width: 450px;
+        background: rgba(255,255,255,0.8);
+        backdrop-filter: blur(15px);
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    }
+
+    .register-container h2 {
+        font-size:1.8rem;
+        color:#6366f1;
+        margin-bottom:20px;
+        text-align:center;
+    }
+
+    .form-group {
+        margin-bottom:15px;
     }
 
     .form-group label {
-        display: block;
-        font-size: 14px;
-        color: #555;
-        margin-bottom: 5px;
+        font-weight:600;
+        font-size:14px;
+        margin-bottom:5px;
+        display:block;
+        color:#444;
     }
 
     .form-group input {
-        width: 100%;
-        padding: 10px;
-        border: 1px solid #ddd;
-        border-radius: 5px;
+        width:100%;
+        padding:12px;
+        border:2px solid rgba(99,102,241,0.2);
+        border-radius:10px;
+        background: rgba(255,255,255,0.7);
+        transition: all 0.3s ease;
     }
 
-    /* Button */
-    .btn {
-        width: 100%;
-        padding: 10px;
-        background: #578FCA;
-        color: white;
-        border: none;
-        border-radius: 5px;
-        font-size: 16px;
-        cursor: pointer;
-        transition: 0.3s;
+    .form-group input:focus {
+        border-color:#6366f1;
+        outline:none;
+        box-shadow: 0 0 0 3px rgba(99,102,241,0.1);
     }
 
-    .btn:hover {
-        color: #578FCA;
-        background: #FFE2E2;
+    /* Role selection buttons */
+    .role-buttons {
+        display:flex;
+        justify-content: space-between;
+        margin-bottom:20px;
     }
 
-    /* Registration Link */
-    .register-link {
-        margin-top: 10px;
-        font-size: 14px;
+    .role-buttons button {
+        flex:1;
+        padding:12px;
+        border:none;
+        border-radius:10px;
+        font-size:14px;
+        cursor:pointer;
+        background: linear-gradient(135deg, #e0e0e0, #c0c0c0);
+        color:#333;
+        transition: all 0.3s ease;
+        margin-right:10px;
     }
 
-    .register-link a {
-        color: #007bff;
-        text-decoration: none;
+    .role-buttons button:last-child { margin-right:0; }
+
+    .role-buttons button.active {
+        background: linear-gradient(135deg, #6366f1, #a855f7);
+        color:white;
     }
 
-    .register-link a:hover {
-        text-decoration: underline;
+    .btn-submit {
+        width:100%;
+        padding:14px;
+        border:none;
+        border-radius:12px;
+        background: linear-gradient(135deg, #6366f1, #a855f7);
+        color:white;
+        font-size:16px;
+        font-weight:600;
+        cursor:pointer;
+        transition: all 0.3s ease;
+        text-transform:uppercase;
     }
 
-    /* Responsive Design */
-    @media (max-width: 768px) {
-        .login-container {
-            flex-direction: column;
-            width: 90%;
-        }
-
-        .login-left, .login-right {
-            width: 100%;
-        }
+    .btn-submit:hover {
+        background: linear-gradient(135deg, #5b5ff5, #9c4df2);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(99,102,241,0.3);
     }
-    </style>
+
+    @media(max-width:500px){
+        .role-buttons { flex-direction: column; }
+        .role-buttons button { margin-right:0; margin-bottom:10px; }
+        .role-buttons button:last-child { margin-bottom:0; }
+    }
+</style>
 </head>
 <body>
-    <div class="login-container">
-        <!-- Left Section: Welcome Message -->
-        <div class="login-left">
-            <h1 style="color: #578FCA;">Elevate Workforce Solutions</h1>
-            <p>We are very happy that you choose our services to find your suitable job.</p>
-                <p>Register now and explore amazing opportunities.</p>
-                <div class="users">
-                    <button id="jobseekerBtn" class="btn">Register as Jobseeker</button>
-                    <button id="companyBtn" class="btn">Register as Company</button>
-                </div>
-        </div>
-        
-        <!-- Right Section: Registration Form -->
-        <div class="login-right">
-            <h2 style="color: #578FCA;">Register</h2>
-            <form id="registerForm">
-                <div class="form-group">
-                    <label for="fullName">Full Name</label>
-                    <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
-                </div>
-                <div class="form-group">
-                    <label for="email">Email</label>
-                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
-                </div>
-                <div class="form-group">
-                    <label for="password">Password</label>
-                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
-                </div>
-                <div class="form-group">
-                    <label for="phone">Phone</label>
-                    <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
-                </div>
-                <div class="form-group">
-                    <label for="address">Address</label>
-                    <input type="text" id="address" name="address" placeholder="Enter your address" required>
-                </div>                
-                <button type="submit" class="btn">Register</button>
-            </form>
-        </div>
+
+<div class="register-container">
+    <h2>Register</h2>
+    
+    <!-- Role Selection -->
+    <div class="role-buttons">
+        <button type="button" id="jobseekerBtn">Jobseeker</button>
+        <button type="button" id="companyBtn">Company</button>
     </div>
 
-    <script>
-        let selectedRole = null; // Store selected role type
-    
-        document.getElementById('registerForm').addEventListener('submit', async function (event) {
-            event.preventDefault();
-    
-            if (!selectedRole) {
-                alert('Please select whether you are a Jobseeker or a Company.');
-                return;
-            }
-    
-            const fullName = document.getElementById('fullName').value;
-            const email = document.getElementById('email').value;
-            const phone = document.getElementById('phone').value;
-            const address = document.getElementById('address').value;
-            const password = document.getElementById('password').value;
-    
-            // Map role to correct API endpoint
-            const apiRoutes = {
-                'jobseeker': '/api/user/addjobseeker',
-                'company': '/api/user/addcompany'
-            };
-    
-            const apiUrl = apiRoutes[selectedRole];
-    
-            const response = await fetch(apiUrl, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({ fullName, email, phone, address, password }),
-            });
-    
-            const data = await response.json();
-            if (response.ok) {
-                if (selectedRole === 'jobseeker') {
-                    alert('Registration successful for Jobseeker! Redirecting to login...');
-                    window.location.href = '/login'; 
-                } else if (selectedRole === 'company') {
-                    // Redirect to company registration page with userId
-                    const userId = data.id;
-                    window.location.href = `/createCompany?userId=${userId}`;
-                }
+    <!-- Registration Form -->
+    <form id="registerForm">
+        <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" name="fullName" placeholder="Enter full name" required>
+        </div>
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="Enter email" required>
+        </div>
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter password" required>
+        </div>
+        <div class="form-group">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" placeholder="Enter phone" required>
+        </div>
+        <div class="form-group">
+            <label for="address">Address</label>
+            <input type="text" id="address" name="address" placeholder="Enter address" required>
+        </div>
+        <button type="submit" class="btn-submit">Register</button>
+    </form>
+</div>
+
+<script>
+let selectedRole = null;
+
+// Role buttons
+const jobBtn = document.getElementById('jobseekerBtn');
+const companyBtn = document.getElementById('companyBtn');
+
+jobBtn.addEventListener('click', () => {
+    selectedRole = 'jobseeker';
+    jobBtn.classList.add('active');
+    companyBtn.classList.remove('active');
+});
+
+companyBtn.addEventListener('click', () => {
+    selectedRole = 'company';
+    companyBtn.classList.add('active');
+    jobBtn.classList.remove('active');
+});
+
+// Form submit
+document.getElementById('registerForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!selectedRole) { alert('Please select a role first.'); return; }
+
+    const data = {
+        fullName: document.getElementById('fullName').value,
+        email: document.getElementById('email').value,
+        password: document.getElementById('password').value,
+        phone: document.getElementById('phone').value,
+        address: document.getElementById('address').value
+    };
+
+    const apiRoutes = {
+        jobseeker: '/api/user/addjobseeker',
+        company: '/api/user/addcompany'
+    };
+
+    try {
+        const response = await fetch(apiRoutes[selectedRole], {
+            method:'POST',
+            headers:{ 'Content-Type':'application/json' },
+            body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+        if(response.ok){
+            if(selectedRole==='jobseeker'){
+                alert('Jobseeker registered! Redirecting to login...');
+                window.location.href='/login';
             } else {
-                alert(data.error || 'Registration failed. Please try again.');
+                window.location.href=`/createCompany?userId=${result.id}`;
             }
-        });
-    
-        // Set role when clicking Jobseeker or Company button
-        document.getElementById('jobseekerBtn').addEventListener('click', function () {
-            selectedRole = 'jobseeker';
-            alert('You selected Jobseeker. Now fill out the form and register.');
-        });
-    
-        document.getElementById('companyBtn').addEventListener('click', function () {
-            selectedRole = 'company';
-            alert('You selected Company. Now fill out the form and register.');
-        });
-    </script>
-    
+        } else {
+            alert(result.error || 'Registration completed.');
+        }
+    } catch(err){
+        console.error(err);
+        alert('Error occurred. Try again.');
+    }
+});
+</script>
+
 </body>
 </html>
-
-
